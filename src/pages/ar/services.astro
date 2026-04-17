@@ -1,0 +1,29 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import ServicesSection from "~/components/ServicesSection.astro";
+import ProcessTimeline from "~/components/ProcessTimeline.astro";
+import ReassuranceBand from "~/components/ReassuranceBand.astro";
+import { getLangFromUrl, useTranslations } from "~/i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t("nav.services")} description={t("site.description")}>
+  <div class="container-fluid pt-16 pb-6 md:pt-24">
+    <p
+      class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-terra-700)]"
+    >
+      {t("nav.services")}
+    </p>
+    <h1
+      class="mt-4 max-w-3xl font-semibold leading-[1.05] tracking-tight text-balance"
+      style="font-size: var(--text-5xl)"
+    >
+      {t("hero.title")}
+    </h1>
+  </div>
+  <ServicesSection />
+  <ReassuranceBand />
+  <ProcessTimeline />
+</BaseLayout>

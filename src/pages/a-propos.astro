@@ -1,0 +1,52 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import ReassuranceBand from "~/components/ReassuranceBand.astro";
+import { getLangFromUrl, useTranslations } from "~/i18n/utils";
+import { site, whatsappLink } from "~/config/site";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const waHref = whatsappLink(
+  site.contact.whatsappPrimary,
+  lang === "ar"
+    ? "السلام عليكم، أود طلب تسعيرة."
+    : "Bonjour, je souhaite demander un devis.",
+);
+---
+
+<BaseLayout title={t("about.h1")} description={t("about.intro")}>
+  <section class="section">
+    <div class="container-fluid max-w-3xl">
+      <p
+        class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-terra-700)]"
+      >
+        {t("nav.about")}
+      </p>
+      <h1
+        class="mt-4 font-semibold leading-[1.05] tracking-tight text-balance"
+        style="font-size: var(--text-5xl)"
+      >
+        {t("about.h1")}
+      </h1>
+      <p
+        class="mt-6 text-[var(--color-muted)] text-pretty"
+        style="font-size: var(--text-lg)"
+      >
+        {t("about.intro")}
+      </p>
+      <p class="mt-4 text-[var(--color-muted)] text-pretty">
+        {lang === "ar" ? site.location.coverageAr : site.location.coverage}.
+      </p>
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener"
+        class="mt-10 inline-flex items-center gap-2 rounded-full bg-[var(--color-slate-ink)] px-6 py-3 text-sm font-medium text-[var(--color-sand-50)] transition-transform hover:-translate-y-0.5"
+      >
+        {t("nav.quote")}
+        <span aria-hidden="true" class="rtl:rotate-180">→</span>
+      </a>
+    </div>
+  </section>
+  <ReassuranceBand />
+</BaseLayout>

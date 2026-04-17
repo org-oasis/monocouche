@@ -1,0 +1,48 @@
+# Build output
+dist/
+.output/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.production
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Astro
+.astro/
+
+# Misc
+*.log
+.claude
+.omc
+PLAN.md
+.tokensave
+
+# Internal strategy docs (do not publish)
+research/
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Tooling
+lighthouse-results/
+.lighthouseci/

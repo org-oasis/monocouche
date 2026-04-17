@@ -1,0 +1,89 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import BeforeAfterSlider from "~/components/BeforeAfterSlider.astro";
+import { getLangFromUrl, useTranslations } from "~/i18n/utils";
+import { site, whatsappLink, telLink } from "~/config/site";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const waHref = whatsappLink(site.contact.whatsappPrimary);
+
+const demos = [
+  {
+    captionFr: "Façade monocouche · Villa F4 · Constantine",
+    captionAr: "واجهة مونوكوش · فيلا F4 · قسنطينة",
+  },
+  {
+    captionFr: "Plâtre projeté intérieur · Appartement · Sétif",
+    captionAr: "جبس مرشوش داخلي · شقة · سطيف",
+  },
+  {
+    captionFr: "Gros œuvre & façade · Maison individuelle · Mila",
+    captionAr: "هيكل وواجهة · منزل فردي · ميلة",
+  },
+];
+---
+
+<BaseLayout title={t("realisations.h1")} description={t("realisations.intro")}>
+  <section class="section">
+    <div class="container-fluid">
+      <div class="max-w-3xl">
+        <p
+          class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-terra-700)]"
+        >
+          {t("nav.realisations")}
+        </p>
+        <h1
+          class="mt-4 font-semibold leading-[1.05] tracking-tight text-balance"
+          style="font-size: var(--text-5xl)"
+        >
+          {t("realisations.h1")}
+        </h1>
+        <p
+          class="mt-6 text-[var(--color-muted)] text-pretty"
+          style="font-size: var(--text-lg)"
+        >
+          {t("realisations.intro")}
+        </p>
+      </div>
+
+      <div class="anim-stagger mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          demos.map((d) => (
+            <BeforeAfterSlider
+              caption={lang === "ar" ? d.captionAr : d.captionFr}
+            />
+          ))
+        }
+      </div>
+
+      <div
+        class="mt-14 flex flex-wrap items-center justify-between gap-6 rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] p-8"
+      >
+        <p class="max-w-md text-sm text-[var(--color-muted)] text-pretty">
+          {
+            lang === "ar"
+              ? "الصور المعروضة أعلاه تجريبية مؤقتًا. اطلبوا معرضنا الحقيقي للأشغال المُنجَزة مباشرة على واتساب."
+              : "Les visuels ci-dessus sont des démonstrations. Demandez notre book réel de chantiers livrés directement sur WhatsApp."
+          }
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 rounded-full bg-[var(--color-slate-ink)] px-5 py-2.5 text-sm font-medium text-[var(--color-sand-50)]"
+          >
+            {lang === "ar" ? "اطلب الصور عبر واتساب" : "Demander les photos par WhatsApp"}
+          </a>
+          <a
+            href={telLink(site.contact.phones[0])}
+            class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] px-5 py-2.5 text-sm font-medium"
+          >
+            {site.contact.phonesDisplay[0]}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

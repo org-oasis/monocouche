@@ -1,0 +1,24 @@
+---
+import { getLangFromUrl, swapLangInPath, useTranslations } from "~/i18n/utils";
+import type { Lang } from "~/i18n/ui";
+
+const current = getLangFromUrl(Astro.url);
+const t = useTranslations(current);
+
+const target: Lang = current === "fr" ? "ar" : "fr";
+const href = swapLangInPath(Astro.url.pathname, target);
+
+const flag = target === "ar" ? "🇩🇿" : "🇫🇷";
+const label = target === "ar" ? "العربية" : "Français";
+---
+
+<a
+  href={href}
+  class="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-sm font-medium text-[var(--color-fg)] transition-colors hover:border-[var(--color-slate-ink)]"
+  aria-label={t("lang.switch")}
+  hreflang={target}
+  rel="alternate"
+>
+  <span aria-hidden="true" class="text-base leading-none">{flag}</span>
+  <span class="hidden sm:inline">{label}</span>
+</a>

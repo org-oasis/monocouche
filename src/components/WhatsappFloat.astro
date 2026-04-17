@@ -1,0 +1,33 @@
+---
+import { site, whatsappLink } from "~/config/site";
+import { getLangFromUrl, useTranslations } from "~/i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = whatsappLink(
+  site.contact.whatsappPrimary,
+  lang === "ar"
+    ? "السلام عليكم، أود طلب تسعيرة."
+    : "Bonjour, je souhaite demander un devis.",
+);
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  aria-label={t("cta.whatsapp")}
+  class="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 rtl:right-auto rtl:left-5"
+>
+  <svg
+    viewBox="0 0 24 24"
+    width="26"
+    height="26"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path
+      d="M20.52 3.48A11.87 11.87 0 0 0 12.04 0C5.5 0 .18 5.32.18 11.86c0 2.1.55 4.14 1.6 5.94L0 24l6.38-1.67a11.86 11.86 0 0 0 5.66 1.44h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.39-8.43Zm-8.48 18.25h-.01a9.83 9.83 0 0 1-5.02-1.38l-.36-.21-3.79 1 .99-3.69-.24-.38a9.82 9.82 0 0 1-1.5-5.21c0-5.44 4.42-9.86 9.87-9.86 2.64 0 5.12 1.03 6.98 2.89a9.8 9.8 0 0 1 2.89 6.98c0 5.44-4.42 9.86-9.81 9.86Zm5.41-7.38c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.18.2-.35.23-.65.08-.3-.15-1.26-.47-2.39-1.48-.89-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01a1.1 1.1 0 0 0-.8.37c-.28.3-1.05 1.02-1.05 2.49 0 1.47 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.5.71.3 1.26.48 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"
+    ></path>
+  </svg>
+</a>

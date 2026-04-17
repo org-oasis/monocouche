@@ -1,0 +1,244 @@
+---
+import { getLangFromUrl, useTranslations } from "~/i18n/utils";
+
+interface Props {
+  beforeSrc?: string;
+  afterSrc?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+  caption?: string;
+  /** Initial position of the divider, 0–100 */
+  initial?: number;
+}
+
+const {
+  beforeSrc,
+  afterSrc,
+  beforeAlt,
+  afterAlt,
+  caption,
+  initial = 50,
+} = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const beforeLabel = lang === "ar" ? "قبل" : "Avant";
+const afterLabel = lang === "ar" ? "بعد" : "Après";
+---
+
+<figure class="ba-slider" data-ba-slider style={`--pos: ${initial}%`}>
+  <div class="ba-slider__frame">
+    {
+      beforeSrc ? (
+        <img
+          src={beforeSrc}
+          alt={beforeAlt ?? beforeLabel}
+          loading="lazy"
+          decoding="async"
+          class="ba-slider__img ba-slider__img--before"
+          draggable="false"
+        />
+      ) : (
+        <div
+          aria-label={beforeAlt ?? beforeLabel}
+          class="ba-slider__img ba-slider__img--before ba-slider__placeholder ba-slider__placeholder--before"
+        />
+      )
+    }
+
+    {
+      afterSrc ? (
+        <img
+          src={afterSrc}
+          alt={afterAlt ?? afterLabel}
+          loading="lazy"
+          decoding="async"
+          class="ba-slider__img ba-slider__img--after"
+          draggable="false"
+        />
+      ) : (
+        <div
+          aria-label={afterAlt ?? afterLabel}
+          class="ba-slider__img ba-slider__img--after ba-slider__placeholder ba-slider__placeholder--after"
+        />
+      )
+    }
+
+    <span class="ba-slider__tag ba-slider__tag--before" aria-hidden="true">
+      {beforeLabel}
+    </span>
+    <span class="ba-slider__tag ba-slider__tag--after" aria-hidden="true">
+      {afterLabel}
+    </span>
+
+    <div class="ba-slider__divider" aria-hidden="true">
+      <span class="ba-slider__handle">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M9 6l-4 6 4 6V6zm6 0v12l4-6-4-6z" />
+        </svg>
+      </span>
+    </div>
+
+    <input
+      type="range"
+      min="0"
+      max="100"
+      value={initial}
+      step="0.5"
+      class="ba-slider__range"
+      aria-label={lang === "ar" ? "منزلق المقارنة" : "Curseur de comparaison avant/après"}
+      data-ba-input
+    />
+  </div>
+
+  {
+    caption && (
+      <figcaption class="ba-slider__caption">{caption}</figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .ba-slider {
+    --radius: var(--radius-lg);
+    margin: 0;
+  }
+
+  .ba-slider__frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    background: var(--color-sand-200);
+    isolation: isolate;
+    user-select: none;
+  }
+
+  .ba-slider__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .ba-slider__img--before {
+    z-index: 1;
+  }
+
+  .ba-slider__img--after {
+    z-index: 2;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+
+  [dir="rtl"] .ba-slider__img--after {
+    clip-path: inset(0 0 0 calc(100% - var(--pos)));
+  }
+
+  .ba-slider__placeholder {
+    background: linear-gradient(135deg, var(--color-sand-300), var(--color-sand-100));
+  }
+
+  .ba-slider__placeholder--after {
+    background: linear-gradient(135deg, var(--color-terra-300), var(--color-sand-200));
+  }
+
+  .ba-slider__tag {
+    position: absolute;
+    top: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    background: oklch(100% 0 0 / 0.85);
+    color: var(--color-slate-deep);
+    backdrop-filter: blur(6px);
+    z-index: 4;
+  }
+
+  .ba-slider__tag--before {
+    left: 0.75rem;
+  }
+
+  .ba-slider__tag--after {
+    right: 0.75rem;
+  }
+
+  [dir="rtl"] .ba-slider__tag--before {
+    left: auto;
+    right: 0.75rem;
+  }
+
+  [dir="rtl"] .ba-slider__tag--after {
+    right: auto;
+    left: 0.75rem;
+  }
+
+  .ba-slider__divider {
+    position: absolute;
+    inset-block: 0;
+    left: var(--pos);
+    width: 2px;
+    background: var(--color-sand-50);
+    box-shadow: 0 0 0 1px oklch(0% 0 0 / 0.15);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .ba-slider__handle {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--color-sand-50);
+    color: var(--color-slate-ink);
+    box-shadow: var(--shadow-md);
+    transform: translateX(-50%);
+  }
+
+  .ba-slider__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: ew-resize;
+    z-index: 5;
+    opacity: 0;
+  }
+
+  .ba-slider__range:focus-visible + * {
+    outline: 2px solid var(--color-trust);
+    outline-offset: 2px;
+  }
+
+  .ba-slider__caption {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+</style>
+
+<script>
+  const sliders = document.querySelectorAll<HTMLElement>("[data-ba-slider]");
+  for (const slider of sliders) {
+    const input = slider.querySelector<HTMLInputElement>("[data-ba-input]");
+    if (!input) continue;
+    const sync = () => {
+      slider.style.setProperty("--pos", `${input.value}%`);
+    };
+    input.addEventListener("input", sync);
+    sync();
+  }
+</script>

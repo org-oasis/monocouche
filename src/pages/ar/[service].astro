@@ -1,0 +1,25 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import ServiceDetail from "~/components/ServiceDetail.astro";
+import { services, getServiceBySlug } from "~/data/services";
+import { useTranslations } from "~/i18n/utils";
+import type { Lang } from "~/i18n/ui";
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { service: s.slug } }));
+}
+
+const { service: slug } = Astro.params;
+const service = getServiceBySlug(slug!);
+if (!service) {
+  return Astro.redirect("/ar/");
+}
+
+const t = useTranslations("ar" as Lang);
+const title = t(service.titleKey);
+const description = t(service.introKey);
+---
+
+<BaseLayout title={title} description={description}>
+  <ServiceDetail service={service} />
+</BaseLayout>

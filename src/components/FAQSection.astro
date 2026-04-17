@@ -1,0 +1,99 @@
+---
+import { getLangFromUrl, useTranslations } from "~/i18n/utils";
+import type { TranslationKey } from "~/i18n/ui";
+
+type FaqItem = { q: TranslationKey; a: TranslationKey };
+
+interface Props {
+  items?: FaqItem[];
+  titleKey?: TranslationKey;
+  eyebrowKey?: TranslationKey;
+}
+
+const defaultItems: FaqItem[] = [
+  { q: "faq.q1", a: "faq.a1" },
+  { q: "faq.q2", a: "faq.a2" },
+  { q: "faq.q3", a: "faq.a3" },
+  { q: "faq.q4", a: "faq.a4" },
+  { q: "faq.q5", a: "faq.a5" },
+  { q: "faq.q6", a: "faq.a6" },
+  { q: "faq.q7", a: "faq.a7" },
+  { q: "faq.q8", a: "faq.a8" },
+];
+
+const {
+  items = defaultItems,
+  titleKey = "faq.title",
+  eyebrowKey = "faq.eyebrow",
+} = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: t(item.q),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: t(item.a),
+    },
+  })),
+};
+---
+
+<section class="section bg-[var(--color-surface)]">
+  <div class="container-fluid">
+    <div class="mx-auto max-w-3xl text-center">
+      <p
+        class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-terra-700)]"
+      >
+        {t(eyebrowKey)}
+      </p>
+      <h2
+        class="mt-3 font-semibold tracking-tight text-balance"
+        style="font-size: var(--text-4xl)"
+      >
+        {t(titleKey)}
+      </h2>
+    </div>
+
+    <div class="anim-stagger mx-auto mt-12 max-w-3xl divide-y divide-[var(--color-border)] rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg)]">
+      {
+        items.map((item, i) => (
+          <details class="group px-6 py-5 open:bg-[var(--color-sand-100)]" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4">
+              <span
+                class="font-medium tracking-tight text-[var(--color-slate-deep)] text-pretty"
+                style="font-size: var(--text-lg)"
+              >
+                {t(item.q)}
+              </span>
+              <span
+                class="mt-1 grid h-6 w-6 flex-none place-items-center rounded-full border border-[var(--color-border)] text-[var(--color-muted)] transition-transform group-open:rotate-45"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </summary>
+            <p class="mt-4 text-sm text-[var(--color-muted)] text-pretty">{t(item.a)}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} is:inline></script>

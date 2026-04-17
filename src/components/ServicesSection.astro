@@ -1,0 +1,95 @@
+---
+import { getLangFromUrl, useTranslations, localizedUrl } from "~/i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const services = [
+  {
+    number: "01",
+    title: t("services.masonry"),
+    slug: "maconnerie-chef-chantier",
+    description:
+      lang === "ar"
+        ? "إدارة كاملة للورشة من الأساسات إلى الانتهاء. تنسيق الفرق، متابعة يومية، جودة مضمونة."
+        : "Prise en charge complète du chantier, des fondations à la livraison. Coordination des équipes, suivi quotidien, qualité garantie.",
+  },
+  {
+    number: "02",
+    title: t("services.facade"),
+    slug: "facade-monocouche",
+    description:
+      lang === "ar"
+        ? "واجهات مونوكوش احترافية بمقاومة عالية للعوامل الجوية. لون موحد، تطبيق سريع، نتيجة نهائية أنيقة."
+        : "Enduit monocouche projeté, finition teintée dans la masse. Résistant aux intempéries, pose rapide, rendu net et durable.",
+  },
+  {
+    number: "03",
+    title: t("services.plaster"),
+    slug: "platre-projete",
+    description:
+      lang === "ar"
+        ? "جبس مرشوش آلي للجدران الداخلية. سطح أملس، تجفيف سريع، جاهز للدهان."
+        : "Plâtre machine pour murs et plafonds intérieurs. Surface parfaitement lisse, séchage rapide, prêt à peindre.",
+  },
+];
+---
+
+<section class="section">
+  <div class="container-fluid">
+    <div class="flex items-end justify-between gap-6">
+      <div>
+        <p
+          class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-terra-700)]"
+        >
+          {t("nav.services")}
+        </p>
+        <h2
+          class="mt-3 max-w-2xl font-semibold tracking-tight text-balance"
+          style="font-size: var(--text-4xl)"
+        >
+          {
+            lang === "ar"
+              ? "ثلاث خدمات، معيار واحد : الجودة."
+              : "Trois métiers, un seul standard : la qualité."
+          }
+        </h2>
+      </div>
+    </div>
+
+    <div class="anim-stagger mt-12 grid gap-6 md:grid-cols-3">
+      {
+        services.map((s) => (
+          <a
+            href={localizedUrl(`/${s.slug}`, lang)}
+            class="group relative flex flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 transition-all hover:border-[var(--color-slate-ink)] hover:-translate-y-1 hover:shadow-[var(--shadow-md)]"
+          >
+            <div>
+              <p class="text-xs font-semibold tracking-widest text-[var(--color-terra-600)]">
+                {s.number}
+              </p>
+              <h3
+                class="mt-3 font-semibold tracking-tight text-balance"
+                style="font-size: var(--text-2xl)"
+              >
+                {s.title}
+              </h3>
+              <p class="mt-4 text-sm text-[var(--color-muted)] text-pretty">
+                {s.description}
+              </p>
+            </div>
+            <span
+              class="mt-8 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-slate-ink)]"
+              aria-hidden="true"
+            >
+              {lang === "ar" ? "اكتشف المزيد" : "En savoir plus"}
+              <span class="transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1">
+                →
+              </span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

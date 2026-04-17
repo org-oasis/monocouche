@@ -1,0 +1,64 @@
+---
+import { getLangFromUrl, useTranslations, localizedUrl } from "~/i18n/utils";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { site, whatsappLink } from "~/config/site";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const navLinks = [
+  { href: localizedUrl("/", lang), label: t("nav.home") },
+  { href: localizedUrl("/services", lang), label: t("nav.services") },
+  { href: localizedUrl("/realisations", lang), label: t("nav.realisations") },
+  { href: localizedUrl("/a-propos", lang), label: t("nav.about") },
+];
+
+const waHref = whatsappLink(site.contact.whatsappPrimary);
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-surface)]/85 backdrop-blur-md"
+>
+  <div class="container-fluid flex h-16 items-center justify-between gap-4 md:h-20">
+    <a
+      href={localizedUrl("/", lang)}
+      class="flex items-center gap-2 font-semibold tracking-tight"
+      aria-label={site.name}
+    >
+      <span
+        class="grid h-9 w-9 place-items-center rounded-md bg-[var(--color-slate-ink)] text-[var(--color-sand-50)] text-sm font-bold"
+        aria-hidden="true"
+      >
+        TM
+      </span>
+      <span class="hidden text-base sm:inline-block">
+        {lang === "ar" ? site.nameAr : site.name}
+      </span>
+    </a>
+
+    <nav aria-label={t("nav.home")} class="hidden items-center gap-6 md:flex">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-[var(--color-muted)] transition-colors hover:text-[var(--color-fg)]"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <LanguageSwitcher />
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener"
+        class="hidden rounded-full bg-[var(--color-slate-ink)] px-4 py-2 text-sm font-medium text-[var(--color-sand-50)] transition-transform hover:-translate-y-0.5 sm:inline-block"
+      >
+        {t("nav.quote")}
+      </a>
+    </div>
+  </div>
+</header>

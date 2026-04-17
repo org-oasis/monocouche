@@ -1,0 +1,25 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import WilayaPage from "~/components/WilayaPage.astro";
+import { wilayas, getWilayaBySlug } from "~/data/wilayas";
+import { useTranslations } from "~/i18n/utils";
+import type { Lang } from "~/i18n/ui";
+
+export function getStaticPaths() {
+  return wilayas.map((w) => ({ params: { slug: w.slug } }));
+}
+
+const { slug } = Astro.params;
+const wilaya = getWilayaBySlug(slug!);
+if (!wilaya) {
+  return Astro.redirect("/");
+}
+
+const t = useTranslations("fr" as Lang);
+const title = `Façade monocouche ${wilaya.nameFr}`;
+const description = t("wilaya.intro").replace("{wilaya}", wilaya.nameFr);
+---
+
+<BaseLayout title={title} description={description}>
+  <WilayaPage wilaya={wilaya} />
+</BaseLayout>

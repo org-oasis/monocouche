@@ -1,0 +1,99 @@
+---
+import { getLangFromUrl, useTranslations, localizedUrl } from "~/i18n/utils";
+import { site, telLink, whatsappLink } from "~/config/site";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-[var(--color-border)] bg-[var(--color-surface)]">
+  <div class="container-fluid grid gap-10 py-14 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <p class="text-lg font-semibold tracking-tight">
+        {lang === "ar" ? site.nameAr : site.name}
+      </p>
+      <p class="mt-2 max-w-sm text-sm text-[var(--color-muted)]">
+        {t("site.description")}
+      </p>
+    </div>
+
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-muted)]">
+        {t("nav.services")}
+      </p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>
+          <a
+            href={localizedUrl("/maconnerie-chef-chantier", lang)}
+            class="hover:text-[var(--color-terra-600)]"
+          >
+            {t("services.masonry")}
+          </a>
+        </li>
+        <li>
+          <a
+            href={localizedUrl("/facade-monocouche", lang)}
+            class="hover:text-[var(--color-terra-600)]"
+          >
+            {t("services.facade")}
+          </a>
+        </li>
+        <li>
+          <a
+            href={localizedUrl("/platre-projete", lang)}
+            class="hover:text-[var(--color-terra-600)]"
+          >
+            {t("services.plaster")}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-muted)]">
+        {t("nav.contact")}
+      </p>
+      <ul class="mt-4 space-y-2 text-sm">
+        {
+          site.contact.phones.map((phone, i) => (
+            <li>
+              <a href={telLink(phone)} class="hover:text-[var(--color-terra-600)]">
+                {site.contact.phonesDisplay[i]}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href={`mailto:${site.contact.email}`}
+            class="hover:text-[var(--color-terra-600)]"
+          >
+            {site.contact.email}
+          </a>
+        </li>
+        <li>
+          <a
+            href={whatsappLink(site.contact.whatsappPrimary)}
+            target="_blank"
+            rel="noopener"
+            class="hover:text-[var(--color-terra-600)]"
+          >
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-[var(--color-border)]">
+    <div
+      class="container-fluid flex flex-col items-start justify-between gap-2 py-5 text-xs text-[var(--color-muted)] sm:flex-row sm:items-center"
+    >
+      <p>
+        © {year} {lang === "ar" ? site.nameAr : site.name}. {t("footer.rights")}.
+      </p>
+      <p>{t("footer.made")}</p>
+    </div>
+  </div>
+</footer>
